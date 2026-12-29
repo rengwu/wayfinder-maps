@@ -89,6 +89,9 @@ type and edges have exactly one correct value a machine can check. Its **Questio
 **Answer**, the map's **Destination** and **Notes**, and each one-line gist in
 Decisions-so-far are lossy prose, never parsed.
 
+Maps under `.plan/maps/<effort>/`, where [chartr](https://github.com/rengwu/chartr) keeps
+them, are listed too.
+
 A ticket is `.plan/<effort>/tickets/NN-<slug>.md`:
 
 ```markdown

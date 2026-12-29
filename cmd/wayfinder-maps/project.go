@@ -39,8 +39,9 @@ func planDirOf(project string) string {
 }
 
 // listMaps returns every wayfinder map reachable from a chosen project path:
-// the effort itself if the path is one, otherwise every child of its .plan that
-// holds a map.md. Efforts that fail to parse are skipped rather than erroring.
+// the effort itself if the path is one, otherwise every child of its .plan, or of
+// .plan/maps where chartr keeps them, that holds a map.md. Efforts that fail to
+// parse are skipped rather than erroring.
 func listMaps(project string) []mapInfo {
 	var out []mapInfo
 	add := func(path string) {
@@ -65,16 +66,19 @@ func listMaps(project string) []mapInfo {
 		add(project)
 		return out
 	}
-	entries, err := os.ReadDir(planDirOf(project))
-	if err != nil {
-		return out
-	}
-	for _, ent := range entries {
-		if !ent.IsDir() {
+	plan := planDirOf(project)
+	for _, dir := range []string{plan, filepath.Join(plan, "maps")} {
+		entries, err := os.ReadDir(dir)
+		if err != nil {
 			continue
 		}
-		if p := filepath.Join(planDirOf(project), ent.Name()); isEffort(p) {
-			add(p)
+		for _, ent := range entries {
+			if !ent.IsDir() {
+				continue
+			}
+			if p := filepath.Join(dir, ent.Name()); isEffort(p) {
+				add(p)
+			}
 		}
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Slug < out[j].Slug })
