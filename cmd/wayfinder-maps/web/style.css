@@ -131,3 +131,8 @@ body.panelopen #hud{transform:translateY(105%);opacity:0;pointer-events:none}
 .card .cfront{color:#8ad8ff}
 .card .cbar{height:5px;background:#20242e;border-radius:999px;overflow:hidden}
 .card .cbar>span{display:block;height:100%;background:linear-gradient(90deg,#6d86ad,#b9c9e0)}
+#panel .assets{max-height:30%;overflow:auto;flex-shrink:0}
+#panel .assets:not(:empty){margin-bottom:14px}
+#panel .assets .elabel{font-size:11px;color:#8b93a3}
+#panel .assets .asset{display:block;padding:7px 0;font-size:13px;overflow-wrap:anywhere;color:#8b93a3}
+#panel .assets a.asset{color:#7fa8ff}

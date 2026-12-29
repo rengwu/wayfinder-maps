@@ -29,7 +29,7 @@ function updateGraph(ng) {
     if (old) {
       if (old.status !== nn.status || old.undermined !== nn.undermined) old.flare = 1;
       old.status = nn.status; old.undermined = nn.undermined; old.claimedBy = nn.claimedBy;
-      old.title = nn.title; old.type = nn.type; old.body = nn.body; old.rank = nn.rank; old.blockers = nn.blockers;
+      old.title = nn.title; old.type = nn.type; old.body = nn.body; old.assets = nn.assets; old.rank = nn.rank; old.blockers = nn.blockers;
       keep.push(old);
     } else { nn.enter = 0; nn.flare = 1; keep.push(nn); }
   });
