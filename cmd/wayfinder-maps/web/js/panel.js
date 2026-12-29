@@ -35,6 +35,13 @@ export function fillPanel(n) {
   var blocks = S.nodes.filter(function(o) { return (o.blockers || []).indexOf(n.num) >= 0; })
                       .map(function(o) { return o.num; });
   if (blocks.length) meta.appendChild(edgeRow("blocks", blocks));
+  var as = p.querySelector(".assets"); as.innerHTML = "";
+  if ((n.assets || []).length) as.appendChild(el("span", "elabel", "assets"));
+  (n.assets || []).forEach(function(d) {
+    var a = el(d.url ? "a" : "span", "asset", d.url ? d.name : d.name + " (not in assets/)");
+    if (d.url) { a.href = d.url; a.target = "_blank"; a.rel = "noopener"; }
+    as.appendChild(a);
+  });
   p.querySelector(".md").innerHTML = mdToHtml(n.body);
 }
 
@@ -53,8 +60,10 @@ export function closePanel() {
 }
 
 document.querySelector("#panel .x").onclick = closePanel;
-// Cross-ticket links in the rendered body jump the star-map to that node.
+// Asset links open the file; cross-ticket links jump the star-map to that node.
 document.querySelector("#panel .md").addEventListener("click", function(ev) {
+  var f = ev.target.closest ? ev.target.closest("[data-asset]") : null;
+  if (f) { ev.preventDefault(); window.open(S.graph.assetBase + f.getAttribute("data-asset"), "_blank", "noopener"); return; }
   var a = ev.target.closest ? ev.target.closest("[data-goto]") : null;
   if (a) { ev.preventDefault(); var n = S.byNum[parseInt(a.getAttribute("data-goto"), 10)]; if (n) openPanel(n); }
 });

@@ -112,6 +112,10 @@ assets: [../assets/x.html.approved] # optional
 …
 ```
 
+The viewer links each `assets:` entry from the ticket's panel, as long as the file is in
+the effort's `assets/` folder. Write the path relative to that folder, to the ticket, or to
+the repo root. Markdown opens rendered; anything else opens as it is.
+
 ### Status is derived
 
 There is no `status:` field — every value it could hold is already written in the file,

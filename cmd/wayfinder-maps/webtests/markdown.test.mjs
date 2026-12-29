@@ -155,3 +155,9 @@ test("other relative links render as inert xlink spans", () => {
     "<p><span class='xlink'>readme</span></p>"
   );
 });
+
+test("asset links open the asset, even when the name starts with a number", () => {
+  const html = mdToHtml("[E](../assets/2026-01-02-notes.md)");
+  assert.match(html, /data-asset='2026-01-02-notes.md'/);
+  assert.doesNotMatch(html, /data-goto/);
+});

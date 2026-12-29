@@ -7,6 +7,8 @@ function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(
 function mdFmt(t) {
   t = t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function(m, txt, url) {
     if (/^https?:\/\//.test(url)) return "<a href='" + url + "' target='_blank' rel='noopener'>" + txt + "</a>";
+    var am = url.match(/^(?:\.\.|\.)\/assets\/([^#]+)/);
+    if (am) return "<a class='xlink' data-asset='" + am[1].replace(/'/g, "%27") + "'>" + txt + "</a>";
     var tm = url.match(/(?:^|\/)0*(\d+)-[^/)]*\.md/);
     if (tm) return "<a class='xlink' data-goto='" + tm[1] + "'>" + txt + "</a>";
     return "<span class='xlink'>" + txt + "</span>";

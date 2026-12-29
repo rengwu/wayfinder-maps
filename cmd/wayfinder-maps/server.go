@@ -101,8 +101,17 @@ func newServer(initial string) http.Handler {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
-		writeJSON(w, buildGraph(e))
+		g := buildGraph(e)
+		effort := r.URL.Query().Get("effort")
+		g.AssetBase = assetBase(effort)
+		for i, t := range e.Tickets {
+			g.Nodes[i].Assets = assetDocs(effort, t.Assets)
+		}
+		writeJSON(w, g)
 	})
+
+	// Files in an effort's assets/, Markdown rendered, everything else as it is.
+	mux.HandleFunc("GET /asset/{effort}/{path...}", serveAsset)
 
 	// A cheap change token the client polls: the newest mtime across map.md +
 	// tickets/ plus the file count, so an edit, add or delete all move it.
@@ -147,6 +156,7 @@ type graphDoc struct {
 	Nodes       []nodeDoc `json:"nodes"`
 	Edges       []edgeDoc `json:"edges"`
 	Fog         []fogDoc  `json:"fog"`
+	AssetBase   string    `json:"assetBase"`
 }
 
 type countsDoc struct {
@@ -158,15 +168,16 @@ type countsDoc struct {
 }
 
 type nodeDoc struct {
-	Num        int    `json:"num"`
-	Title      string `json:"title"`
-	Type       string `json:"type"`
-	Status     string `json:"status"` // resolved|claimed|frontier|blocked|out_of_scope
-	Rank       int    `json:"rank"`
-	Undermined bool   `json:"undermined"`
-	ClaimedBy  string `json:"claimedBy,omitempty"`
-	Blockers   []int  `json:"blockers"`
-	Body       string `json:"body"`
+	Num        int        `json:"num"`
+	Title      string     `json:"title"`
+	Type       string     `json:"type"`
+	Status     string     `json:"status"` // resolved|claimed|frontier|blocked|out_of_scope
+	Rank       int        `json:"rank"`
+	Undermined bool       `json:"undermined"`
+	ClaimedBy  string     `json:"claimedBy,omitempty"`
+	Blockers   []int      `json:"blockers"`
+	Body       string     `json:"body"`
+	Assets     []assetDoc `json:"assets"`
 }
 
 type edgeDoc struct {
